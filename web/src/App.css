@@ -1,0 +1,29 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+h1 {
+  color: #ffffff;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+}
+
+button {
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 20px;
+  }
+}

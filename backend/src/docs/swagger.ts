@@ -49,6 +49,18 @@ const options: swaggerJsdoc.Options = {
         name: "Configurações de Exercícios",
         description: "Exercícios configurados em um dia de treino"
       },
+      {
+        name: "Sessões de Treino",
+        description: "Gerenciamento das sessões de treino realizadas pelo usuário"
+      },
+      {
+        name: "Séries Executadas",
+        description: "Registro e gerenciamento das séries realizadas durante os treinos"
+      },
+      {
+        name: "Hidratação",
+        description: "Gerenciamento de consumo de água"
+      },
     ],
   },
   apis: ["./src/modules/**/*.routes.ts"],

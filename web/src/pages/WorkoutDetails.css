@@ -1,0 +1,84 @@
+.workout-details-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.workout-details-page > button {
+  background: #292929;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 10px 18px;
+  margin-bottom: 25px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.workout-details-page > button:hover {
+  background: #d62828;
+  border-color: #d62828;
+}
+
+.workout-details-page h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.workout-details-page > p {
+  color: #aaa;
+  margin-bottom: 30px;
+}
+
+.workout-days-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.workout-day-card {
+  background: #202020;
+  border: 1px solid #353535;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.workout-day-card h2 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.workout-day-card > p {
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.workout-exercises-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.workout-exercise-item {
+  background: #292929;
+  border: 1px solid #3b3b3b;
+  border-left: 3px solid #d62828;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.workout-exercise-item h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.workout-exercise-item p {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.workout-exercise-item p:last-child {
+  margin-bottom: 0;
+}
