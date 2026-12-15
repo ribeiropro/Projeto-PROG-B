@@ -33,3 +33,65 @@ export async function createWorkoutDay(
     body: JSON.stringify(data),
   });
 }
+
+export async function updateWorkoutDay(
+    id: number,
+    data: {
+        name?: string;
+        day_of_week?: string;
+    }
+): Promise<WorkoutDay> {
+    return apiRequest(`/api/workout-days/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(data),
+    });
+}
+
+export async function deleteWorkoutDay(
+    id: number
+): Promise<void> {
+    return apiRequest(`/api/workout-days/${id}`, {
+        method: "DELETE",
+    });
+}
+
+export async function createWorkoutExercise(
+  dayId: number,
+  data: {
+    exercise_id: number;
+    sets: number;
+    repetitions: number;
+    rest_seconds: number;
+    load_kg: number | null;
+    position: number;
+  }
+): Promise<WorkoutExercise> {
+  return apiRequest(`/api/workout-days/${dayId}/exercises`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function updateWorkoutExercise(
+  id: number,
+  data: {
+    sets?: number;
+    repetitions?: number;
+    rest_seconds?: number;
+    load_kg?: number | null;
+    position?: number;
+  }
+): Promise<WorkoutExercise> {
+  return apiRequest(`/api/workout-exercises/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function deleteWorkoutExercise(
+  id: number
+): Promise<void> {
+  return apiRequest(`/api/workout-exercises/${id}`, {
+    method: "DELETE",
+  });
+}

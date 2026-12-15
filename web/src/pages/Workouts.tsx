@@ -121,11 +121,6 @@ export default function Workouts() {
     }
   }
 
-  function handleLogout() {
-    localStorage.removeItem("token");
-    navigate("/login");
-  }
-
   if (loading) {
     return (
       <div className="workouts-page">
@@ -138,10 +133,6 @@ export default function Workouts() {
     <div className="workouts-page">
       <div className="workouts-header">
         <h1>Meus treinos</h1>
-
-        <button className="logout-button" onClick={handleLogout}>
-          Sair
-        </button>
       </div>
 
       <form className="create-workout" onSubmit={handleSubmit}>

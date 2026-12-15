@@ -1,0 +1,186 @@
+.hydration-page {
+    padding: 30px;
+    color: #fff;
+}
+
+.hydration-page h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.hydration-page > p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.hydration-summary,
+.hydration-register,
+.hydration-history {
+    background: #202020;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.hydration-summary h2,
+.hydration-register h2,
+.hydration-history h2 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.hydration-summary h3 {
+    color: #ff5555;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.hydration-summary p {
+    color: #aaa;
+    margin-bottom: 14px;
+}
+
+.hydration-progress {
+    width: 100%;
+    height: 12px;
+    background: #383838;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 18px 0 10px;
+}
+
+.hydration-progress-fill {
+    height: 100%;
+    background: #d62828;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.hydration-page input {
+    background: #292929;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #fff;
+    padding: 10px;
+    outline: none;
+}
+
+.hydration-page input:focus {
+    border-color: #d62828;
+}
+
+.hydration-summary label {
+    display: block;
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+.hydration-register form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hydration-register form input {
+    width: 120px;
+}
+
+.hydration-page button {
+    background: #d62828;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hydration-page button:hover {
+    background: #b51f1f;
+}
+
+.hydration-record {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #383838;
+}
+
+.hydration-record:last-child {
+    border-bottom: none;
+}
+
+.hydration-record p {
+    color: #999;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.hydration-record > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (max-width: 600px) {
+    .hydration-page {
+        padding: 18px;
+    }
+
+    .hydration-register form {
+        flex-wrap: wrap;
+    }
+
+    .hydration-record {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.hydration-weekly {
+    margin-top: 30px;
+    padding: 20px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.hydration-weekly h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.hydration-weekly-item {
+    display: grid;
+    grid-template-columns: 55px 1fr 75px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.hydration-weekly-bar {
+    height: 10px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.hydration-weekly-fill {
+    height: 100%;
+    background: #d62828;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.hydration-weekly-item span:last-child {
+    text-align: right;
+    font-size: 13px;
+    color: #ccc;
+}
+
+.hydration-summary button {
+    margin-top: 10px;
+}

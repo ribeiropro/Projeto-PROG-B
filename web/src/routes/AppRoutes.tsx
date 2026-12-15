@@ -5,6 +5,8 @@ import Register from "../pages/Register";
 import Workouts from "../pages/Workouts";
 import MainLayout from "../layouts/MainLayout";
 import WorkoutDetails from "../pages/WorkoutDetails";
+import Hydration from "../pages/Hydration";
+import Profile from "../pages/Profile";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const token = localStorage.getItem("token");
@@ -58,6 +60,8 @@ export default function AppRoutes() {
         <Route index element={<Navigate to="/workouts" replace />} />
         <Route path="workouts" element={<Workouts />} />
         <Route path="workouts/:id" element={<WorkoutDetails />} />
+        <Route path="hydration" element={<Hydration />} />
+        <Route path="profile" element={<Profile />} />
       </Route>
     </Routes>
   );

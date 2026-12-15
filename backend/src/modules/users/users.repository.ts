@@ -19,6 +19,110 @@ export async function findByEmail(
   return toEntity(row);
 }
 
+// Busca um usuário pelo ID
+export async function findById(
+  id: number
+): Promise<User | null> {
+  const result = await pool.query(
+    "SELECT * FROM users WHERE id = $1",
+    [id]
+  );
+
+  const row = result.rows[0];
+
+  if (!row) {
+    return null;
+  }
+
+  return toEntity(row);
+}
+
+// Atualiza a meta diária de hidratação
+export async function updateHydrationGoal(
+  userId: number,
+  goalMl: number
+): Promise<User | null> {
+  const result = await pool.query(
+    `UPDATE users
+     SET hydration_goal_ml = $1
+     WHERE id = $2
+     RETURNING *`,
+    [goalMl, userId]
+  );
+
+  const row = result.rows[0];
+
+  if (!row) {
+    return null;
+  }
+
+  return toEntity(row);
+}
+
+
+// Atualiza os dados básicos do perfil
+export async function updateProfile(
+  userId: number,
+  name: string,
+  weightKg: number,
+  heightCm: number
+): Promise<User | null> {
+  const result = await pool.query(
+    `UPDATE users
+     SET name = $1,
+         weight_kg = $2,
+         height_cm = $3
+     WHERE id = $4
+     RETURNING *`,
+    [name, weightKg, heightCm, userId]
+  );
+
+  const row = result.rows[0];
+
+  if (!row) {
+    return null;
+  }
+
+  return toEntity(row);
+}
+
+
+// Atualiza a foto de perfil
+export async function updateProfileImage(
+  userId: number,
+  image: Buffer
+): Promise<boolean> {
+  const result = await pool.query(
+    `UPDATE users
+     SET profile_image = $1
+     WHERE id = $2`,
+    [image, userId]
+  );
+
+  return (result.rowCount ?? 0) > 0;
+}
+
+export async function findProfileImage(
+  userId: number
+): Promise<Buffer | null> {
+  const result = await pool.query(
+    `SELECT profile_image
+     FROM users
+     WHERE id = $1`,
+    [userId]
+  );
+
+  const row = result.rows[0];
+
+  if (!row || !row.profile_image) {
+    return null;
+  }
+
+  return row.profile_image;
+}
+
+
+
 // Cadastra um novo usuário
 export async function save(
   name: string,
@@ -48,6 +152,9 @@ function toEntity(row: any): User {
     Number(row.weight_kg),
     row.height_cm,
     row.profile_image,
-    row.created_at
+    row.created_at,
+    row.hydration_goal_ml === null
+      ? null
+      : Number(row.hydration_goal_ml)
   );
 }

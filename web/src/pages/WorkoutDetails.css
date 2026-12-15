@@ -82,3 +82,463 @@
 .workout-exercise-item p:last-child {
   margin-bottom: 0;
 }
+
+/* Botão de adicionar dia */
+.workout-details-page > button:nth-of-type(2) {
+  background: #d62828;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 25px;
+  transition: 0.2s;
+}
+
+.workout-details-page > button:nth-of-type(2):hover {
+  background: #b51f1f;
+}
+
+/* Formulário de novo dia */
+.workout-details-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+  background: #202020;
+  border: 1px solid #353535;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 25px;
+}
+
+.workout-details-page form h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.workout-details-page form input,
+.workout-details-page form select {
+  background: #292929;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.workout-details-page form input:focus,
+.workout-details-page form select:focus {
+  border-color: #d62828;
+}
+
+.workout-details-page form button {
+  background: #d62828;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.workout-details-page form button:last-child {
+  background: #383838;
+}
+
+.workout-details-page form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.workout-details-page form p {
+  color: #ff7777;
+  font-size: 13px;
+}
+
+.workout-day-card form {
+  background: #292929;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.workout-day-card form h3 {
+  width: 100%;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.workout-day-card form input,
+.workout-day-card form select {
+  flex: 1;
+  min-width: 150px;
+  background: #1b1b1b;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 7px;
+  padding: 11px;
+  outline: none;
+}
+
+.workout-day-card form input:focus,
+.workout-day-card form select:focus {
+  border-color: #d62828;
+}
+
+.workout-day-card form button {
+  background: #d62828;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.workout-day-card form button:hover {
+  background: #b51f1f;
+}
+
+.workout-day-card form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.workout-day-card form button[type="button"] {
+  background: #444;
+}
+
+.workout-day-card form button[type="button"]:hover {
+  background: #555;
+}
+
+.day-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.day-modal {
+    width: 100%;
+    max-width: 450px;
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.day-modal h2 {
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.day-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.day-modal input,
+.day-modal select {
+    width: 100%;
+    background: #151515;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 12px;
+    outline: none;
+}
+
+.day-modal input:focus,
+.day-modal select:focus {
+    border-color: #d62828;
+}
+
+.day-modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.day-modal-buttons button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    color: #fff;
+    background: #d62828;
+    transition: 0.2s;
+}
+
+.day-modal-buttons button:hover {
+    background: #b51f1f;
+}
+
+.day-modal-buttons button:last-child {
+    background: #444;
+}
+
+.day-modal-buttons button:last-child:hover {
+    background: #555;
+}
+
+
+.exercise-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+    padding: 20px;
+}
+
+.exercise-modal {
+    width: 100%;
+    max-width: 450px;
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.exercise-modal h2 {
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.exercise-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.exercise-modal label {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.exercise-modal input {
+    width: 100%;
+    background: #151515;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 12px;
+    outline: none;
+}
+
+.exercise-modal input:focus {
+    border-color: #d62828;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.exercise-modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.exercise-modal-buttons button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    color: #fff;
+    background: #d62828;
+    transition: 0.2s;
+}
+
+.exercise-modal-buttons button:hover {
+    background: #b51f1f;
+}
+
+.exercise-modal-buttons button:last-child {
+    background: #444;
+}
+
+.exercise-modal-buttons button:last-child:hover {
+    background: #555;
+}
+
+/* Botão editar dia */
+.edit-day-button {
+    background: #444;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    margin-right: 8px;
+    margin-bottom: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-day-button:hover {
+    background: #555;
+}
+
+/* Botão excluir dia */
+.delete-day-button {
+    background: #8b1e1e;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    margin-right: 8px;
+    margin-bottom: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-day-button:hover {
+    background: #b51f1f;
+}
+
+/* Botão adicionar exercício */
+.add-exercise-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d62828;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.add-exercise-button::before {
+    content: "+";
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.add-exercise-button:hover {
+    background: #b51f1f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(214, 40, 40, 0.25);
+}
+
+.add-exercise-button:active {
+    transform: translateY(0);
+}
+
+/* Área dos botões dos exercícios */
+.exercise-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+/* Botões dos exercícios */
+.exercise-card-actions button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.exercise-card-actions button:first-child {
+    background: #444;
+    color: #fff;
+}
+
+.exercise-card-actions button:first-child:hover {
+    background: #555;
+}
+
+.exercise-card-actions button:last-child {
+    background: #8b1e1e;
+    color: #fff;
+}
+
+.exercise-card-actions button:last-child:hover {
+    background: #b51f1f;
+}
+
+.exercise-muscle-group {
+    display: inline-block;
+    background: rgba(214, 40, 40, 0.15);
+    color: #ff6b6b;
+    border: 1px solid rgba(214, 40, 40, 0.35);
+    border-radius: 20px;
+    padding: 5px 11px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.workout-exercise-item p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 9px;
+    line-height: 1.5;
+}
+
+.workout-exercise-item p:last-child {
+    margin-bottom: 0;
+}
+
+.exercise-load-empty {
+    color: #ff7777 !important;
+}
+
+.exercise-load-filled {
+    color: #aaa !important;
+}
+
+.exercise-order-actions {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.exercise-order-actions button {
+    width: 32px;
+    height: 30px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #333;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.exercise-order-actions button:hover:not(:disabled) {
+    background: #d62828;
+    border-color: #d62828;
+}
+
+.exercise-order-actions button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}

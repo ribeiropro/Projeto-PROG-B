@@ -7,7 +7,8 @@ export class User {
     public weight_kg: number,
     public height_cm: number,
     public profile_image: Buffer | null,
-    public created_at: Date
+    public created_at: Date,
+    public hydration_goal_ml: number | null
   ) {}
 }
 

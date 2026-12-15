@@ -1,29 +1,42 @@
-const API_URL = "https://zany-parakeet-779r9wxxgvw63xq46-3000.app.github.dev";
+export const API_URL =
+    "https://zany-parakeet-779r9wxxgvw63xq46-3000.app.github.dev";
 
 export async function apiRequest(
-  endpoint: string,
-  options: RequestInit = {}
+    endpoint: string,
+    options: RequestInit = {}
 ) {
-  const token = localStorage.getItem("token");
+    const token = localStorage.getItem("token");
 
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token && { Authorization: `Bearer ${token}` }),
-      ...options.headers,
-    },
-  });
+    const headers = new Headers(options.headers);
 
-  const data = response.status === 204
-  ? null
-  : await response.json();
+    if (!(options.body instanceof FormData)) {
+        headers.set("Content-Type", "application/json");
+    }
 
-  if (!response.ok) {
-    throw new Error(
-      data.error?.message || data.message || "Erro na requisição."
-    );
-  }
+    if (token) {
+        headers.set("Authorization", `Bearer ${token}`);
+    }
 
-  return data;
+    const response = await fetch(`${API_URL}${endpoint}`, {
+        ...options,
+        headers,
+    });
+
+    const contentType = response.headers.get("content-type") || "";
+
+    const data = response.status === 204
+        ? null
+        : contentType.includes("application/json")
+            ? await response.json()
+            : await response.blob();
+
+    if (!response.ok) {
+        throw new Error(
+            data?.error?.message ||
+            data?.message ||
+            "Erro na requisição."
+        );
+    }
+
+    return data;
 }

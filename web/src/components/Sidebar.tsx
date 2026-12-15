@@ -1,6 +1,13 @@
+import { NavLink, useNavigate } from "react-router-dom";
 import "./Sidebar.css";
 
 export default function Sidebar() {
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    localStorage.removeItem("token");
+    navigate("/login");
+  }
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
@@ -11,21 +18,46 @@ export default function Sidebar() {
       <nav className="sidebar-menu">
         <p className="menu-label">MENU PRINCIPAL</p>
 
-        <div className="menu-item active">
+        <NavLink
+          to="/workouts"
+          className={({ isActive }) =>
+            `menu-item ${isActive ? "active" : ""}`
+          }
+        >
           <span>▦</span>
           <span>Treinos</span>
-        </div>
+        </NavLink>
 
-        <div className="menu-item">
+        <NavLink
+          to="/hydration"
+          className={({ isActive }) =>
+            `menu-item ${isActive ? "active" : ""}`
+          }
+        >
           <span>◉</span>
           <span>Hidratação</span>
-        </div>
+        </NavLink>
       </nav>
 
       <div className="sidebar-bottom">
-        <div className="menu-item">
-          <span>○</span>
-          <span>Meu perfil</span>
+        <div className="sidebar-bottom-actions">
+          <NavLink
+            to="/profile"
+            className={({ isActive }) =>
+              `menu-item ${isActive ? "active" : ""}`
+            }
+          >
+            <span>○</span>
+            <span>Meu perfil</span>
+          </NavLink>
+
+          <button
+            className="logout-button"
+            onClick={handleLogout}
+            title="Desconectar"
+          >
+            ↪
+          </button>
         </div>
       </div>
     </aside>

@@ -81,3 +81,33 @@
   border-top: 1px solid #292929;
   padding-top: 20px;
 }
+
+.sidebar-bottom-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar-bottom-actions .menu-item {
+    flex: 1;
+    min-width: 0;
+}
+
+.logout-button {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    color: #d62828;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.logout-button:hover {
+    background: #d62828;
+    color: #fff;
+    border-color: #d62828;
+}

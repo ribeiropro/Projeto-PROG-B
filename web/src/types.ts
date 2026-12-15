@@ -2,6 +2,9 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  weight_kg: number;
+  height_cm: number;
+  hydration_goal_ml: number | null;
 }
 
 export interface LoginResponse {
@@ -46,4 +49,12 @@ export interface Exercise {
   name: string;
   muscle_group: string;
   user_id: number | null;
+}
+
+export interface Hydration {
+    id: number;
+    user_id: number;
+    date: string;
+    amount_ml: number;
+    consumed_at: string;
 }
