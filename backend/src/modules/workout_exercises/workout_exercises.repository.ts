@@ -11,7 +11,9 @@ function toEntity(row: any): WorkoutExercise {
     row.repetitions,
     row.rest_seconds,
     row.load_kg === null ? null : Number(row.load_kg),
-    row.position
+    row.position,
+    row.exercise_name,
+    row.muscle_group
   );
 }
 
@@ -21,8 +23,12 @@ export async function findAll(
   userId: number
 ): Promise<WorkoutExercise[]> {
   const result = await pool.query(
-    `SELECT we.*
+    `SELECT
+       we.*,
+       e.name AS exercise_name,
+       e.muscle_group
      FROM workout_exercises we
+     JOIN exercises e ON e.id = we.exercise_id
      JOIN workout_days wd ON wd.id = we.workout_day_id
      JOIN workouts w ON w.id = wd.workout_id
      WHERE we.workout_day_id = $1 AND w.user_id = $2

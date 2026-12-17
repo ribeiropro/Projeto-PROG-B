@@ -58,3 +58,22 @@ export interface Hydration {
     amount_ml: number;
     consumed_at: string;
 }
+
+export interface WorkoutSession {
+  id: number;
+  workout_day_id: number;
+  started_at: string;
+  finished_at: string | null;
+  workout_title: string | null;
+  workout_day_name: string | null;
+}
+
+export interface SessionSet {
+  id: number;
+  session_id: number;
+  workout_exercise_id: number;
+  set_number: number;
+  reps_done: number;
+  loads_used: number | null;
+  completed_at: string;
+}

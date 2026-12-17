@@ -7,7 +7,9 @@ export class WorkoutExercise {
     public repetitions: number,
     public rest_seconds: number,
     public load_kg: number | null,
-    public position: number
+    public position: number,
+    public exercise_name?: string,
+    public muscle_group?: string
   ) {}
 }
 

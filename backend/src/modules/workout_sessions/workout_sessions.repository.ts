@@ -7,19 +7,24 @@ function toEntity(row: any): WorkoutSession {
     row.id,
     row.workout_day_id,
     row.started_at,
-    row.finished_at
+    row.finished_at,
+    row.workout_title ?? null,
+    row.workout_day_name ?? null
   );
 }
 
 // Lista as sessões de treino de um usuário
 export async function findAll(userId: number): Promise<WorkoutSession[]> {
   const result = await pool.query(
-    `SELECT ws.*
-     FROM workout_sessions ws
-     JOIN workout_days wd ON wd.id = ws.workout_day_id
-     JOIN workouts w ON w.id = wd.workout_id
-     WHERE w.user_id = $1
-     ORDER BY ws.started_at DESC`,
+    `SELECT
+     ws.*,
+     w.title AS workout_title,
+     wd.name AS workout_day_name
+   FROM workout_sessions ws
+   JOIN workout_days wd ON wd.id = ws.workout_day_id
+   JOIN workouts w ON w.id = wd.workout_id
+   WHERE w.user_id = $1
+   ORDER BY ws.started_at DESC`,
     [userId]
   );
 
