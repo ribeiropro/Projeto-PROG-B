@@ -44,7 +44,6 @@ export default function Profile() {
                         setProfileImage(imageUrl);
                     }
                 } catch {
-                    // O usuário ainda pode não ter uma foto.
                 }
             } catch (err) {
                 setError(

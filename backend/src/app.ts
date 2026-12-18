@@ -64,7 +64,6 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   );
 });
 
-// Tratamento centralizado de erros
 app.use(errorHandler);
 
 export default app;

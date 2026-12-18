@@ -36,10 +36,10 @@ export async function register(data: CreateUserDTO) {
     );
   }
 
-  // Normaliza o e-mail
+  // normaliza o e-mai
   const normalizedEmail = email.trim().toLowerCase();
 
-  // Verifica se o e-mail já está cadastrado
+  // verifica se o e-mail já está cadastrado
   const existingUser = await usersRepository.findByEmail(
     normalizedEmail
   );

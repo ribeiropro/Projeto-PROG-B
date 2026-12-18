@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import "./Sidebar.css";
-import { DoorOpen, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 
 export default function Sidebar() {
   const navigate = useNavigate();
