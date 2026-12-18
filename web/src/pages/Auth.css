@@ -4,7 +4,7 @@
     justify-content: center;
     align-items: center;
     padding: 24px;
-    background: #141414;
+    background: #0b0b0b;
     color: #fff;
 }
 
@@ -12,7 +12,7 @@
     width: 100%;
     max-width: 420px;
     padding: 40px;
-    background: #202020;
+    background: #191919;
     border: 1px solid #383838;
     border-radius: 16px;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
@@ -26,7 +26,15 @@
     margin-bottom: 5px;
 }
 
-.auth-subtitle {
+.auth-subtitle-1 {
+    color: #e0e0e0;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.auth-subtitle-2 {
     color: #999;
     text-align: center;
     font-size: 12px;
@@ -124,4 +132,12 @@
     color: #4caf50;
     font-size: 14px;
     margin-top: 8px;
+}
+
+.auth-logo {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
 }

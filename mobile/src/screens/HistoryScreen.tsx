@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, ScrollView } from "react-native";
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useFocusEffect } from "@react-navigation/native";
 import { ActivityIndicator } from "react-native";
 import {
     getWorkoutSessions,
@@ -23,9 +24,11 @@ export default function HistoryScreen() {
         }
     }
 
-    useEffect(() => {
-        loadHistory();
-    }, []);
+    useFocusEffect(
+        useCallback(() => {
+            loadHistory();
+        }, [])
+    );
 
     const completedSessions = sessions.filter(
         (session) => session.finished_at !== null
@@ -102,6 +105,7 @@ const styles = StyleSheet.create({
         color: "#fff",
         fontSize: 26,
         fontWeight: "bold",
+        marginTop: 50,
         marginBottom: 10,
     },
     subtitle: {
@@ -135,10 +139,10 @@ const styles = StyleSheet.create({
         marginTop: 5,
     },
     groupTitle: {
-    color: "#d62828",
-    fontSize: 16,
-    fontWeight: "bold",
-    marginTop: 20,
-    marginBottom: 4,
+        color: "#d62828",
+        fontSize: 16,
+        fontWeight: "bold",
+        marginTop: 20,
+        marginBottom: 4,
     },
 });

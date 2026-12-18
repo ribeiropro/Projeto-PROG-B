@@ -14,7 +14,9 @@ export async function apiRequest(
 
   const headers = new Headers(options.headers);
 
-  if (!(options.body instanceof FormData)) {
+  if (options.body instanceof FormData) {
+    headers.delete("Content-Type");
+  } else {
     headers.set("Content-Type", "application/json");
   }
 

@@ -1,7 +1,10 @@
 .sidebar {
-  width: 250px;
+  width: 300px;
   height: 100vh;
-  background-color: #111111;
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  background-color: #0b0b0b;
   color: #f2f2f2;
   display: flex;
   flex-direction: column;
@@ -21,7 +24,7 @@
 .logo-icon {
   width: 40px;
   height: 40px;
-  background-color: #d62828;
+  background-color: #7c1313;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -43,8 +46,8 @@
 }
 
 .menu-label {
-  color: #777777;
-  font-size: 11px;
+  color: #adacac;
+  font-size: 15px;
   font-weight: bold;
   letter-spacing: 1.5px;
   margin: 0 0 12px 10px;
@@ -67,9 +70,9 @@
 }
 
 .menu-item.active {
-  background-color: #292929;
+  background-color: #181818;
   color: #ffffff;
-  border-left: 3px solid #d62828;
+  border-left: 5px solid #d62828;
 }
 
 .menu-item.active span:first-child {
@@ -83,31 +86,38 @@
 }
 
 .sidebar-bottom-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .sidebar-bottom-actions .menu-item {
-    flex: 1;
-    min-width: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .logout-button {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    background: transparent;
-    border: 1px solid #383838;
-    border-radius: 8px;
-    color: #d62828;
-    font-size: 22px;
-    cursor: pointer;
-    transition: 0.2s;
+  width: 65px;
+  height: 50px;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  color: #d62828;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
 .logout-button:hover {
-    background: #d62828;
-    color: #fff;
-    border-color: #d62828;
+  background: #d62828;
+  color: #fff;
+  border-color: #d62828;
+}
+
+.sidebar-logo-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 8px;
 }

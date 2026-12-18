@@ -62,6 +62,7 @@ export default function AppRoutes() {
         <Route path="workouts/:id" element={<WorkoutDetails />} />
         <Route path="hydration" element={<Hydration />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Route>
     </Routes>
   );

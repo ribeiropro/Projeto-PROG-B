@@ -1,7 +1,7 @@
 .main-layout {
   display: flex;
   min-height: 100vh;
-  background-color: #181818;
+  background-color: #111111;
 }
 
 .main-content {

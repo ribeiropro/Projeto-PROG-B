@@ -1,27 +1,17 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { View, Text, StyleSheet } from "react-native";
 import WorkoutsScreen from "../screens/WorkoutsScreen";
 import WorkoutTabNavigator from "./WorkoutTabNavigator";
 import HistoryScreen from "../screens/HistoryScreen";
+import HydrationScreen from "../screens/HydrationScreen";
+import ProfileScreen from "../screens/ProfileScreen";
+import {
+    Dumbbell,
+    History,
+    Droplet,
+    UserRound,
+} from "lucide-react-native";
 
 const Tab = createBottomTabNavigator();
-
-function HydrationScreen() {
-    return <PlaceholderScreen title="Hidratação" />;
-}
-
-function ProfileScreen() {
-    return <PlaceholderScreen title="Perfil" />;
-}
-
-function PlaceholderScreen({ title }: { title: string }) {
-    return (
-        <View style={styles.container}>
-            <Text style={styles.title}>{title}</Text>
-            <Text style={styles.subtitle}>Em desenvolvimento</Text>
-        </View>
-    );
-}
 
 export default function MainTabNavigator() {
     return (
@@ -33,7 +23,7 @@ export default function MainTabNavigator() {
                 tabBarStyle: {
                     backgroundColor: "#202020",
                     borderTopColor: "#333",
-                    height: 65,
+                    height: 90,
                     paddingBottom: 8,
                     paddingTop: 8,
                 },
@@ -42,37 +32,39 @@ export default function MainTabNavigator() {
             <Tab.Screen
                 name="Treino"
                 component={WorkoutTabNavigator}
+                options={{
+                    tabBarIcon: ({ color, size }) => (
+                        <Dumbbell color={color} size={size} />
+                    ),
+                }}
             />
             <Tab.Screen
                 name="Histórico"
                 component={HistoryScreen}
+                options={{
+                    tabBarIcon: ({ color, size }) => (
+                        <History color={color} size={size} />
+                    ),
+                }}
             />
             <Tab.Screen
                 name="Hidratação"
                 component={HydrationScreen}
+                options={{
+                    tabBarIcon: ({ color, size }) => (
+                        <Droplet color={color} size={size} />
+                    ),
+                }}
             />
             <Tab.Screen
                 name="Perfil"
                 component={ProfileScreen}
+                options={{
+                    tabBarIcon: ({ color, size }) => (
+                        <UserRound color={color} size={size} />
+                    ),
+                }}
             />
         </Tab.Navigator>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "#141414",
-        justifyContent: "center",
-        alignItems: "center",
-    },
-    title: {
-        color: "#fff",
-        fontSize: 25,
-        fontWeight: "bold",
-    },
-    subtitle: {
-        color: "#aaa",
-        marginTop: 10,
-    },
-});

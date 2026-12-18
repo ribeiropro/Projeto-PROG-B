@@ -5,6 +5,7 @@ import {
     View,
     TextInput,
     TouchableOpacity,
+    Image,
 } from "react-native";
 import { login } from "../services/auth";
 import { useNavigation } from "@react-navigation/native";
@@ -48,14 +49,20 @@ export default function LoginScreen() {
         <View style={styles.container}>
             <View style={styles.content}>
                 <View style={styles.logoContainer}>
-                    <View style={styles.logo}>
-                        <Text style={styles.logoText}>O</Text>
-                    </View>
+                    <Image
+                        source={require("../../assets/orbe-logo.jpeg")}
+                        style={styles.logoImage}
+                        resizeMode="contain"
+                    />
 
-                    <Text style={styles.title}>ORBE</Text>
-                    <Text style={styles.subtitle}>
+                    <Text style={styles.subtitle1}>
+                        ORBE
+                    </Text>
+
+                    <Text style={styles.subtitle2}>
                         Organização, Bem-estar, Evolução
                     </Text>
+
                 </View>
 
                 <View style={styles.form}>
@@ -128,27 +135,17 @@ const styles = StyleSheet.create({
         alignItems: "center",
         marginBottom: 45,
     },
-    logo: {
-        width: 65,
-        height: 65,
-        borderRadius: 18,
-        backgroundColor: "#d62828",
-        alignItems: "center",
-        justifyContent: "center",
+    logoImage: {
+        width: 150,
+        height: 150,
         marginBottom: 12,
     },
-    logoText: {
-        color: "#fff",
-        fontSize: 38,
-        fontWeight: "bold",
+    subtitle1: {
+        color: "#eaeaea",
+        fontSize: 30,
+        marginTop: 5,
     },
-    title: {
-        color: "#fff",
-        fontSize: 32,
-        fontWeight: "bold",
-        letterSpacing: 4,
-    },
-    subtitle: {
+    subtitle2: {
         color: "#999",
         fontSize: 12,
         marginTop: 5,

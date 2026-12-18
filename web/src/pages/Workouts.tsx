@@ -132,7 +132,7 @@ export default function Workouts() {
   return (
     <div className="workouts-page">
       <div className="workouts-header">
-        <h1>Meus treinos</h1>
+        <h1>Meus Treinos</h1>
       </div>
 
       <form className="create-workout" onSubmit={handleSubmit}>

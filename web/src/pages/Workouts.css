@@ -16,13 +16,6 @@
   font-size: 30px;
 }
 
-.logout-button {
-  width: auto;
-  padding: 10px 22px;
-  background: #292929;
-  color: #ffffff;
-}
-
 .create-workout {
   display: flex;
   gap: 12px;
@@ -32,13 +25,19 @@
 
 .create-workout input {
   flex: 1;
+  border: 1px solid #666666;
+  border-radius: 14px;
 }
 
 .create-workout button {
+  height: 40px;
   width: auto;
   min-width: 140px;
   background: #d62828;
+  border: 1px solid #666666;
+  border-radius: 5px;
   color: #ffffff;
+  font-weight: bold;
 }
 
 .workouts-list {
@@ -49,7 +48,7 @@
 
 .workout-card {
   padding: 24px;
-  background: linear-gradient(145deg, #242424, #1b1b1b);
+  background: linear-gradient(145deg, #111111, #050505);
   border: 1px solid #333333;
   border-radius: 14px;
   transition: 0.2s ease;

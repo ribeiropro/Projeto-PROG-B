@@ -38,8 +38,17 @@ export default function Login() {
     return (
         <main className="auth-page">
             <div className="auth-card">
-                <h1>ORBE</h1>
-                <p className="auth-subtitle">
+                <img
+                    src="/orbe-logo.jpeg"
+                    alt="Logo ORBE"
+                    className="auth-logo"
+                />
+                <p className='auth-subtitle-1'>
+                    ORBE
+                </p>
+
+
+                <p className="auth-subtitle-2">
                     Organização, Bem-estar, Evolução
                 </p>
 
